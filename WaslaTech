@@ -8,6 +8,7 @@
     <meta name="author" content="WaslaTech">
     <title>WaslaTech - Enterprise Telecom Solutions</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="auth.html">
     <style>
         /* ============================================
    WASLATECH - PROFESSIONAL CSS STYLESHEET
@@ -89,7 +90,7 @@ body.dark-mode {
     --primary: #70c8ff;
     --primary-light: #90d8ff;
     --primary-dark: #50b8ef;
-    --accent: #1a3a52;
+    --accent: #285b82;
     --accent-light: #2a4a62;
     --accent-dark: #0a2a42;
     --dark: #f9fafb;
@@ -1084,6 +1085,160 @@ body.dark-mode .auth-card {
 .block { display: block; }
 .flex { display: flex; }
 .grid { display: grid; }
+
+/* CHATBOT */
+.chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+}
+
+.chatbot-container {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 320px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+body.dark-mode .chatbot-container {
+    background: var(--gray-100);
+}
+
+.chat-header {
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.chat-body {
+    height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-message {
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+.chat-message.bot {
+    background: var(--gray-200);
+    align-self: flex-start;
+}
+
+.chat-message.user {
+    background: var(--primary);
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-footer {
+    display: flex;
+    border-top: 1px solid var(--gray-200);
+}
+
+.chat-footer input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.chat-footer button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* FOUNDERS SECTION */
+.founders {
+    background: var(--gray-50);
+}
+
+.founders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--spacing-2xl);
+}
+
+.founder-card {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-md);
+    animation: fadeInUp 0.8s ease;
+}
+
+body.dark-mode .founder-card {
+    background: var(--gray-100);
+}
+
+.founder-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.founder-card img {
+    width: 110px;
+    height: 150px;
+    border-radius: 50%;
+   
+}
+
+.founder-card h3 {
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.role {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.socials {
+    margin-top: var(--spacing-md);
+}
+
+.socials i {
+    font-size: 20px;
+    color: var(--primary);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.socials i:hover {
+    color: var(--accent);
+}
     </style>
 </head>
 <body>
@@ -1092,7 +1247,7 @@ body.dark-mode .auth-card {
 <header class="header">
     <nav class="navbar container">
         <div class="navbar-brand">
-            <div class="logo-icon">W</div>
+            
             <span class="logo-text">WaslaTech</span>
         </div>
         
@@ -1105,16 +1260,17 @@ body.dark-mode .auth-card {
         <ul class="nav-links" id="navLinks">
             <li><a href="#home" class="nav-link">Home</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
+             <li><a href="#founders" class="nav-link">Founders</a></li>
             <li><a href="#plans" class="nav-link">Plans</a></li>
             <li><a href="#features" class="nav-link">Features</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>          
         </ul>
 
         <div class="header-actions">
             <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                 <i class="fas fa-moon"></i>
             </button>
-            <a href="#auth" class="btn btn-primary">Login</a>
+            <a href="auth.html" class="btn btn-primary">Login</a>
         </div>
     </nav>
 </header>
@@ -1168,6 +1324,78 @@ body.dark-mode .auth-card {
             </div>
         </div>
     </div>
+    <!-- FOUNDERS SECTION -->
+<section id="founders" class="founders">
+    <div class="container">
+        <h2 class="section-title">Meet Our Founders</h2>
+        <p class="section-subtitle">The team behind WaslaTech's success</p>
+
+        <div class="founders-grid">
+
+            <div class="founder-card">
+                <img src="https://via.placeholder.com/120" alt="">
+                <h3>Mariam Ahmed</h3>
+                <p class="role">CEO & Founder</p>
+                <p>Visionary leader driving innovation and strategy ( Head of Operations )</p>
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+
+            <div class="founder-card">
+                <img src="C:\Users\Dani\OneDrive\Desktop\My Studies\GR 11\SEM 2\Int proj\WhatsApp Image 2026-04-13 at 7.17.56 PM.jpeg" alt="">
+                <h3>Daniel Amgad</h3>
+                <p class="role">Chief Website Developer & Data Analyst</p>
+                <p>Expert in web development & technology and relationship management.</p>
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+
+            <div class="founder-card">
+                <img src="https://via.placeholder.com/120" alt="">
+                <h3>Farida Hussein</h3>
+                <p class="role">Marketing Director</p>
+                <p>Leads global branding and campaigns and a problem solver.</p>
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+
+            <div class="founder-card">
+                <img src="https://via.placeholder.com/120" alt="">
+                <h3>Souhaib Djelani</h3>
+                <p class="role">Business Strategy Advisor</p>
+                <p>Business planning and strategy. Experienced in driving growth initiatives.</p>
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+
+            <div class="founder-card">
+                <img src="https://via.placeholder.com/120" alt="">
+                <h3>Joudy Ahmed</h3>
+                <p class="role">UI/UX Designer</p>
+                <p>Designs user-friendly experiences and interfaces.</p>
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+
+            <div class="founder-card">
+                <img src="https://via.placeholder.com/120" alt="">
+                <h3>Martin Medhat</h3>
+                <p class="role">Operations Manager</p>
+                <p>Ensures smooth business operations and efficient resource allocation.</p>
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
 </section>
 
 <!-- PLANS SECTION -->
@@ -1320,7 +1548,7 @@ body.dark-mode .auth-card {
                     </div>
                     <div>
                         <h4>Email</h4>
-                        <p>info@waslatech.com</p>
+                        <p>WaslaTech.Telecom@Gmail.com</p>
                         <p class="text-muted">Response within 2 hours</p>
                     </div>
                 </div>
@@ -1330,7 +1558,7 @@ body.dark-mode .auth-card {
                     </div>
                     <div>
                         <h4>Location</h4>
-                        <p>Riyadh, Saudi Arabia</p>
+                        <p>Smart Village, Cairo, Egypt</p>
                         <p class="text-muted">Regional offices available</p>
                     </div>
                 </div>
@@ -1374,68 +1602,6 @@ body.dark-mode .auth-card {
     </div>
 </section>
 
-<!-- AUTH SECTION -->
-<section id="auth" class="auth">
-    <div class="container">
-        <h2 class="section-title">Account Access</h2>
-        
-        <div class="auth-wrapper">
-            <!-- Login Form -->
-            <div class="auth-card">
-                <h3>Login to Your Account</h3>
-                <form id="loginForm" onsubmit="handleLogin(event)">
-                    <div class="form-group">
-                        <label for="loginEmail">Email Address</label>
-                        <input type="email" id="loginEmail" name="email" required placeholder="your.email@company.com" class="form-input">
-                        <span class="error-message" id="loginEmailError"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="loginPassword">Password</label>
-                        <input type="password" id="loginPassword" name="password" required placeholder="Enter your password" class="form-input">
-                        <span class="error-message" id="loginPasswordError"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-block">Login</button>
-                </form>
-                <p class="auth-link">Don't have an account? <a href="#signup" onclick="switchAuthTab('signup')">Sign up here</a></p>
-            </div>
-
-            <!-- Signup Form -->
-            <div class="auth-card" id="signupCard" style="display:none;">
-                <h3>Create Your Account</h3>
-                <form id="signupForm" onsubmit="handleSignup(event)">
-                    <div class="form-group">
-                        <label for="signupName">Full Name</label>
-                        <input type="text" id="signupName" name="name" required placeholder="Your full name" class="form-input">
-                        <span class="error-message" id="signupNameError"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="signupEmail">Email Address</label>
-                        <input type="email" id="signupEmail" name="email" required placeholder="your.email@company.com" class="form-input">
-                        <span class="error-message" id="signupEmailError"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="signupPassword">Password</label>
-                        <input type="password" id="signupPassword" name="password" required placeholder="Create a strong password" class="form-input">
-                        <span class="error-message" id="signupPasswordError"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="confirmPassword">Confirm Password</label>
-                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password" class="form-input">
-                        <span class="error-message" id="confirmPasswordError"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
-                </form>
-                <p class="auth-link">Already have an account? <a href="#login" onclick="switchAuthTab('login')">Login here</a></p>
-            </div>
-        </div>
-    </div>
-</section>
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -1478,6 +1644,7 @@ body.dark-mode .auth-card {
                     <li><a href="#">Compliance</a></li>
                 </ul>
             </div>
+           
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 WaslaTech. All rights reserved. | Connecting businesses worldwide</p>
@@ -1965,7 +2132,105 @@ function log(message, data = null) {
         console.log(`[WaslaTech] ${message}`);
     }
 }
-</script>
 
+// CHATBOT LOGIC
+function toggleChat() {
+    const chat = document.getElementById("chatbot");
+    chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+}
+
+function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user");
+    input.value = "";
+
+    setTimeout(() => {
+        const reply = getBotReply(message);
+        addMessage(reply, "bot");
+    }, 500);
+}
+
+function addMessage(text, sender) {
+    const chatBody = document.getElementById("chatBody");
+
+    const msg = document.createElement("div");
+    msg.classList.add("chat-message", sender);
+    msg.textContent = text;
+
+    chatBody.appendChild(msg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+// SIMPLE AI LOGIC (can upgrade later)
+function getBotReply(message) {
+    message = message.toLowerCase();
+
+    if (message.includes("price") || message.includes("plan")) {
+        return "We offer Small ($99), Medium ($199), and Enterprise plans. Which one interests you?";
+    }
+    if (message.includes("Small") || message.includes("Medium") || message.includes("Enterprise")) {
+        return "To learn more about that plan, please visit our Plans section or contact us for a personalized consultation.";
+    }
+    if (message.includes("contact")) {
+        return "You can contact us via the form or call us anytime 📞";
+    }
+
+    if (message.includes("support")) {
+        return "We provide 24/7 enterprise support for all plans.";
+    }
+
+    if (message.includes("hello") || message.includes("hi")) {
+        return "Hello 👋 How can I assist you today?";
+    }
+    if (message.includes("not working") || message.includes("don't understand") || message.includes("isn't working")) {
+        return "I'm sorry to hear that. Can you please provide more details about the issue you're facing?";
+    }
+    if (message.includes("error") || message.includes("problem")) {
+        return "Please describe the error or problem in more detail to the support team using the contact form.";
+    }
+    return "That's a great question! Our team can help you better—try contacting us through the form.";
+
+    if (message.includes("Thank you") || message.includes("Thanks") || message.includes("I'll try that")) {
+        return "You're welcome! I'm here if you have any more questions. Have a great day! 😊";
+    }
+    if (message.includes("founders") || message.includes("team") || message.includes("founded by")) {
+        return "WaslaTech was founded by a team of passionate entrepreneurs and industry experts dedicated to revolutionizing enterprise connectivity. You can learn more about our founders on the Founders page.";
+    }
+}
+
+// ENTER KEY SUPPORT
+document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("chatInput");
+    input.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") sendMessage();
+    });
+});
+</script>
+<!-- CHATBOT -->
+<div class="chatbot-container" id="chatbot">
+    <div class="chat-header" onclick="toggleChat()">
+        <span>WaslaTech Assistant</span>
+        <i class="fas fa-times" id="chatClose"></i>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="chat-message bot">
+            Hello 👋 I'm WaslaTech Assistant. How can I help you today?
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="chatInput" placeholder="Type a message..." />
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- CHAT BUTTON -->
+<button class="chat-toggle" onclick="toggleChat()">
+    <i class="fas fa-comments"></i>
+</button>
 </body>
 </html>
